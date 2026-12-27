@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { site as makeSite } from '../scripts/site.mjs';
 import { inside, page, pause, start, until } from './help.mjs';
 
 let site;
@@ -94,9 +95,11 @@ test('React: hydrates without warnings, sends events, hooks follow, controlled s
   await tab.close();
 });
 
-test('the demo can be installed and opens without a connection', async () => {
-  const tab = await site.browser.page(); await tab.goto(`${site.url}/demo/`); await until(() => tab.run('Boolean(navigator.serviceWorker.controller)'), 'the worker');
+for (const folder of ['demo', 'site']) test(`the ${folder} can be installed and opens without a connection`, async () => {
+  if (folder === 'site') makeSite();
+  const tab = await site.browser.page(); await tab.call('Page.addScriptToEvaluateOnNewDocument', { source: 'window.failed = []; addEventListener("error", (e) => failed.push(e.message)); addEventListener("securitypolicyviolation", (e) => failed.push(e.violatedDirective));' });
+  await tab.goto(`${site.url}/${folder}/`); await until(() => tab.run('Boolean(navigator.serviceWorker.controller)'), 'the worker');
   const { installabilityErrors } = await tab.call('Page.getInstallabilityErrors'); assert.deepEqual(installabilityErrors, []);
   await tab.call('Network.enable'); await tab.call('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-  await tab.goto(`${site.url}/demo/`); await until(() => tab.run('document.querySelectorAll(".part").length === 16'), 'the page'); await tab.close();
+  await tab.goto(`${site.url}/${folder}/`); await until(() => tab.run('document.querySelectorAll(".part").length === 16'), 'the page'); assert.deepEqual(await tab.run('failed'), []); await tab.close();
 });

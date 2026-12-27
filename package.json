@@ -23,7 +23,8 @@
     "test": "npm run check && npm run test:fast && npm run test:browser",
     "test:fast": "node --test tests/core.test.mjs tests/texts.test.mjs tests/package.test.mjs",
     "test:browser": "node --test --test-force-exit --test-timeout=60000 tests/browser.test.mjs tests/pwa.test.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "site": "node scripts/site.mjs"
   },
   "engines": { "node": ">=22" },
   "peerDependencies": { "react": ">=18" },

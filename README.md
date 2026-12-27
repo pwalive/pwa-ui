@@ -23,6 +23,8 @@ npx shadcn@latest add pwalive/pwa-ui/install-prompt
 
 That is all. The name, icon and screenshots come from your manifest, the colors from your theme.
 
+**[Try all parts in your browser](https://pwalive.github.io/pwa-ui/)**
+
 [Why](#why) · [Get started](#get-started) · [All parts](#all-parts) · [Make it yours](#make-it-yours) · [How it is tested](#how-it-is-tested) · [Questions](#questions) · [Full reference](docs/parts.md) · [Guide](docs/guide.md)
 
 ## Why
@@ -116,13 +118,17 @@ With shadcn/ui the parts use your theme by themselves. They follow the dark mode
 
 ## See them all
 
+Open the [live demo](https://pwalive.github.io/pwa-ui/). Change color, corners and language, and copy the code of each part.
+
+To run it on your own computer:
+
 ```bash
 git clone https://github.com/pwalive/pwa-ui
 cd pwa-ui
 npm run demo
 ```
 
-Open `http://localhost:4173/demo/`. Change color, corners and language, and copy the code of each part.
+Then open `http://localhost:4173/demo/`.
 
 ## How it is tested
 
