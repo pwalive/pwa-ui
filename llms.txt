@@ -1,0 +1,35 @@
+# PWA UI
+
+> Ready-made parts for Progressive Web Apps: install prompt, updates, offline, notifications, app layout. Web components with React wrappers and a shadcn registry. No dependencies, MIT license.
+
+Rules for using it:
+- React and shadcn/ui: `npx shadcn@latest add pwalive/pwa-ui/<part>`, then import from `@/components/pwa-ui/react/<part>`. Attributes in camelCase, events as onInstallAccepted.
+- Other frameworks: `npm install github:pwalive/pwa-ui`, then `import '@pwalive/pwa-ui'`. Plain HTML: serve dist/pwa-ui.min.js yourself.
+- `way`, `state` and `inline` are for previews. Do not use them in a real app.
+- The update message needs a service worker that waits, and calls skipWaiting() only after the message { type: 'SKIP_WAITING' }.
+- Nothing is shown when a feature is missing or the app is installed. That is intended.
+
+## Parts
+
+- [Install Prompt](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#install-prompt) (install-prompt): Offers the app. Opens the browser's own install window, or shows drawn steps on iPhone, iPad, Mac and Firefox.
+- [Install Button](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#install-button) (install-button): A button for menus and settings. Not there when the app cannot be installed.
+- [Store Badge](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#store-badge) (store-badge): Links to your app's page on the PWA Store at pwa.live.
+- [Update Message](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#update-message) (update-toast): Says that a new version is ready and restarts the app after a yes. Never reloads over somebody's work.
+- [Offline Bar](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#offline-bar) (offline-bar): A calm line while there is no connection, and a short "Back online" afterwards.
+- [Sync Status](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#sync-status) (sync-status): Shows whether changes have reached the server: saved, saving, waiting or failed.
+- [Notification Question](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#notification-question) (push-prompt): Asks in your words before the browser does, with topics, and explains what to do on iPhone or when blocked.
+- [Share Button](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#share-button) (share-button): Opens the share window of the device, or copies the link where there is none.
+- [Tab Bar](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#tab-bar) (tab-bar): The bottom menu of a phone app, with badges. Works before any script runs.
+- [App Bar](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#app-bar) (app-bar): The top bar with the back button that installed apps are missing.
+- [Sheet](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#sheet) (sheet): A window from the bottom that people can pull down. Centered on wide screens.
+- [Toasts](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#toasts) (toaster): Short messages with one line of code: toast('Saved').
+- [Pull to Refresh](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#pull-to-refresh) (pull-refresh): Pull down to load again, only in the installed app, where the reload button is missing.
+- [Theme Switch](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#theme-switch) (theme-switch): System, light or dark, remembered on the device.
+- [Keep Screen On](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#keep-screen-on) (awake-switch): Stops the screen from turning off: for recipes, tickets and timers.
+- [Storage Meter](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#storage-meter) (storage-meter): Shows how much the app keeps on the device, and protects it from being cleared.
+
+## Documentation
+
+- [All attributes, events and methods](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md)
+- [Colors, languages, hooks, frameworks](https://github.com/pwalive/pwa-ui/blob/main/docs/guide.md)
+- [How to build the service worker and manifest: PWA Skills](https://github.com/pwalive/pwa-skills)

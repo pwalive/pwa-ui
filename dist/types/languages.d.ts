@@ -1,0 +1,10 @@
+import './lang/es.js';
+import './lang/pt.js';
+import './lang/fr.js';
+import './lang/de.js';
+import './lang/ja.js';
+import './lang/hi.js';
+import './lang/ru.js';
+import './lang/ko.js';
+import './lang/id.js';
+import './lang/zh.js';

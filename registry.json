@@ -1,0 +1,1376 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pwa-ui",
+  "homepage": "https://www.pwa.live/projects/pwa-ui/",
+  "items": [
+    {
+      "name": "install-prompt",
+      "type": "registry:component",
+      "title": "Install Prompt",
+      "description": "Offers the app. Opens the browser's own install window, or shows drawn steps on iPhone, iPad, Mac and Firefox.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/install-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-prompt.ts"
+        },
+        {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
+          "path": "src/react/install-prompt.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/install-prompt.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "install-button",
+      "type": "registry:component",
+      "title": "Install Button",
+      "description": "A button for menus and settings. Not there when the app cannot be installed.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/install-button.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-button.ts"
+        },
+        {
+          "path": "src/elements/install-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-prompt.ts"
+        },
+        {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
+          "path": "src/react/install-button.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/install-button.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "store-badge",
+      "type": "registry:component",
+      "title": "Store Badge",
+      "description": "Links to your app's page on the PWA Store at pwa.live.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/store-badge.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/store-badge.ts"
+        },
+        {
+          "path": "src/react/store-badge.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/store-badge.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "update-toast",
+      "type": "registry:component",
+      "title": "Update Message",
+      "description": "Says that a new version is ready and restarts the app after a yes. Never reloads over somebody's work.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/update-toast.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/update-toast.ts"
+        },
+        {
+          "path": "src/react/update-toast.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/update-toast.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "offline-bar",
+      "type": "registry:component",
+      "title": "Offline Bar",
+      "description": "A calm line while there is no connection, and a short \"Back online\" afterwards.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/offline-bar.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/offline-bar.ts"
+        },
+        {
+          "path": "src/react/offline-bar.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/offline-bar.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "sync-status",
+      "type": "registry:component",
+      "title": "Sync Status",
+      "description": "Shows whether changes have reached the server: saved, saving, waiting or failed.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/sync-status.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/sync-status.ts"
+        },
+        {
+          "path": "src/react/sync-status.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/sync-status.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "push-prompt",
+      "type": "registry:component",
+      "title": "Notification Question",
+      "description": "Asks in your words before the browser does, with topics, and explains what to do on iPhone or when blocked.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/install-button.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-button.ts"
+        },
+        {
+          "path": "src/elements/install-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-prompt.ts"
+        },
+        {
+          "path": "src/elements/push-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/push-prompt.ts"
+        },
+        {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
+          "path": "src/react/push-prompt.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/push-prompt.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "share-button",
+      "type": "registry:component",
+      "title": "Share Button",
+      "description": "Opens the share window of the device, or copies the link where there is none.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/share-button.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/share-button.ts"
+        },
+        {
+          "path": "src/react/share-button.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/share-button.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:component",
+      "title": "Tab Bar",
+      "description": "The bottom menu of a phone app, with badges. Works before any script runs.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/tab-bar.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/tab-bar.ts"
+        },
+        {
+          "path": "src/react/tab-bar.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/tab-bar.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "app-bar",
+      "type": "registry:component",
+      "title": "App Bar",
+      "description": "The top bar with the back button that installed apps are missing.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/app-bar.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/app-bar.ts"
+        },
+        {
+          "path": "src/react/app-bar.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/app-bar.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:component",
+      "title": "Sheet",
+      "description": "A window from the bottom that people can pull down. Centered on wide screens.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/sheet.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/sheet.ts"
+        },
+        {
+          "path": "src/react/sheet.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/sheet.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "toaster",
+      "type": "registry:component",
+      "title": "Toasts",
+      "description": "Short messages with one line of code: toast('Saved').",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/toaster.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/toaster.ts"
+        },
+        {
+          "path": "src/react/toaster.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/toaster.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "type": "registry:component",
+      "title": "Pull to Refresh",
+      "description": "Pull down to load again, only in the installed app, where the reload button is missing.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/pull-refresh.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/pull-refresh.ts"
+        },
+        {
+          "path": "src/react/pull-refresh.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/pull-refresh.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-switch",
+      "type": "registry:component",
+      "title": "Theme Switch",
+      "description": "System, light or dark, remembered on the device.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/theme-switch.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/theme-switch.ts"
+        },
+        {
+          "path": "src/react/theme-switch.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/theme-switch.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "awake-switch",
+      "type": "registry:component",
+      "title": "Keep Screen On",
+      "description": "Stops the screen from turning off: for recipes, tickets and timers.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/awake-switch.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/awake-switch.ts"
+        },
+        {
+          "path": "src/react/awake-switch.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/awake-switch.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "storage-meter",
+      "type": "registry:component",
+      "title": "Storage Meter",
+      "description": "Shows how much the app keeps on the device, and protects it from being cleared.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/storage-meter.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/storage-meter.ts"
+        },
+        {
+          "path": "src/react/storage-meter.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/storage-meter.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "hooks",
+      "type": "registry:component",
+      "title": "React Hooks",
+      "description": "useInstall, useOnline, useUpdate, usePush, useAwake, useTheme and useSync, for your own design.",
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/react/hooks.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/hooks.ts"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "languages",
+      "type": "registry:component",
+      "title": "Languages",
+      "description": "The built-in words in ten more languages.",
+      "files": [
+        {
+          "path": "src/lang/de.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/de.ts"
+        },
+        {
+          "path": "src/lang/es.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/es.ts"
+        },
+        {
+          "path": "src/lang/fr.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/fr.ts"
+        },
+        {
+          "path": "src/lang/hi.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/hi.ts"
+        },
+        {
+          "path": "src/lang/id.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/id.ts"
+        },
+        {
+          "path": "src/lang/ja.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/ja.ts"
+        },
+        {
+          "path": "src/lang/ko.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/ko.ts"
+        },
+        {
+          "path": "src/lang/pt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/pt.ts"
+        },
+        {
+          "path": "src/lang/ru.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/ru.ts"
+        },
+        {
+          "path": "src/lang/zh.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/zh.ts"
+        },
+        {
+          "path": "src/languages.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/languages.ts"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:component",
+      "title": "Everything",
+      "description": "All parts, all hooks and all languages.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/app-bar.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/app-bar.ts"
+        },
+        {
+          "path": "src/elements/awake-switch.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/awake-switch.ts"
+        },
+        {
+          "path": "src/elements/install-button.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-button.ts"
+        },
+        {
+          "path": "src/elements/install-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-prompt.ts"
+        },
+        {
+          "path": "src/elements/offline-bar.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/offline-bar.ts"
+        },
+        {
+          "path": "src/elements/pull-refresh.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/pull-refresh.ts"
+        },
+        {
+          "path": "src/elements/push-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/push-prompt.ts"
+        },
+        {
+          "path": "src/elements/share-button.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/share-button.ts"
+        },
+        {
+          "path": "src/elements/sheet.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/sheet.ts"
+        },
+        {
+          "path": "src/elements/storage-meter.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/storage-meter.ts"
+        },
+        {
+          "path": "src/elements/store-badge.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/store-badge.ts"
+        },
+        {
+          "path": "src/elements/sync-status.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/sync-status.ts"
+        },
+        {
+          "path": "src/elements/tab-bar.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/tab-bar.ts"
+        },
+        {
+          "path": "src/elements/theme-switch.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/theme-switch.ts"
+        },
+        {
+          "path": "src/elements/toaster.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/toaster.ts"
+        },
+        {
+          "path": "src/elements/update-toast.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/update-toast.ts"
+        },
+        {
+          "path": "src/lang/de.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/de.ts"
+        },
+        {
+          "path": "src/lang/es.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/es.ts"
+        },
+        {
+          "path": "src/lang/fr.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/fr.ts"
+        },
+        {
+          "path": "src/lang/hi.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/hi.ts"
+        },
+        {
+          "path": "src/lang/id.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/id.ts"
+        },
+        {
+          "path": "src/lang/ja.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/ja.ts"
+        },
+        {
+          "path": "src/lang/ko.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/ko.ts"
+        },
+        {
+          "path": "src/lang/pt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/pt.ts"
+        },
+        {
+          "path": "src/lang/ru.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/ru.ts"
+        },
+        {
+          "path": "src/lang/zh.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/lang/zh.ts"
+        },
+        {
+          "path": "src/languages.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/languages.ts"
+        },
+        {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
+          "path": "src/react/app-bar.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/app-bar.tsx"
+        },
+        {
+          "path": "src/react/awake-switch.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/awake-switch.tsx"
+        },
+        {
+          "path": "src/react/hooks.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/hooks.ts"
+        },
+        {
+          "path": "src/react/index.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/index.ts"
+        },
+        {
+          "path": "src/react/install-button.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/install-button.tsx"
+        },
+        {
+          "path": "src/react/install-prompt.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/install-prompt.tsx"
+        },
+        {
+          "path": "src/react/offline-bar.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/offline-bar.tsx"
+        },
+        {
+          "path": "src/react/pull-refresh.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/pull-refresh.tsx"
+        },
+        {
+          "path": "src/react/push-prompt.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/push-prompt.tsx"
+        },
+        {
+          "path": "src/react/share-button.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/share-button.tsx"
+        },
+        {
+          "path": "src/react/sheet.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/sheet.tsx"
+        },
+        {
+          "path": "src/react/storage-meter.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/storage-meter.tsx"
+        },
+        {
+          "path": "src/react/store-badge.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/store-badge.tsx"
+        },
+        {
+          "path": "src/react/sync-status.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/sync-status.tsx"
+        },
+        {
+          "path": "src/react/tab-bar.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/tab-bar.tsx"
+        },
+        {
+          "path": "src/react/theme-switch.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/theme-switch.tsx"
+        },
+        {
+          "path": "src/react/toaster.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/toaster.tsx"
+        },
+        {
+          "path": "src/react/update-toast.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/update-toast.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    }
+  ]
+}

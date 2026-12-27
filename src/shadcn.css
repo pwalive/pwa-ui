@@ -1,0 +1,20 @@
+/* PWA UI in the colours of a shadcn/ui theme (Tailwind 4, where --primary holds a whole colour). */
+:root, .dark {
+  --pwa-accent: var(--primary);
+  --pwa-on-accent: var(--primary-foreground);
+  --pwa-bg: var(--popover);
+  --pwa-bg-dark: var(--popover);
+  --pwa-text: var(--popover-foreground);
+  --pwa-text-dark: var(--popover-foreground);
+  --pwa-soft: var(--muted-foreground);
+  --pwa-soft-dark: var(--muted-foreground);
+  --pwa-line: var(--border);
+  --pwa-line-dark: var(--border);
+  --pwa-pale: var(--muted);
+  --pwa-pale-dark: var(--muted);
+  --pwa-link: var(--foreground);
+  --pwa-link-dark: var(--foreground);
+  --pwa-bad: var(--destructive);
+  --pwa-bad-dark: var(--destructive);
+  --pwa-radius: calc(var(--radius) * 1.4);
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PWA UI: Ready-Made App Parts for the Web</title>
+<meta name="description" content="Install prompt, update message, offline bar, notification question, tab bar and more. Free, for React, Vue, Svelte and plain HTML.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1022" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://www.pwa.live/"><img class="light" src="img/pwa-live-horizontal.svg" width="150" height="45" alt="pwa.live"><img class="dark" src="img/pwa-live-horizontal-dark.svg" width="150" height="45" alt="pwa.live"></a>
+  <nav aria-label="Page"><a href="#parts">Parts</a><a href="#start">Get Started</a><a href="https://github.com/pwalive/pwa-ui">GitHub</a></nav>
+  <pwa-theme-switch icons-only></pwa-theme-switch>
+</div></header>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <h1>PWA UI</h1>
+    <p class="lead">Ready-made parts that turn a website into an app people keep: install steps for every browser, safe updates, offline, notifications and more.</p>
+    <div class="command"><code>npx shadcn@latest add pwalive/pwa-ui/all</code><button type="button" data-copy="npx shadcn@latest add pwalive/pwa-ui/all">Copy</button></div>
+    <p class="small">16 parts, 11 languages, no dependencies. React, Vue, Svelte and plain HTML. Free under the MIT license.</p>
+    <div class="scenes" role="group" aria-label="What happens on the phone">
+      <button type="button" data-scene="install" aria-pressed="true">Android Visitor</button>
+      <button type="button" data-scene="iphone" aria-pressed="false">iPhone Visitor</button>
+      <button type="button" data-scene="offline" aria-pressed="false">No Connection</button>
+      <button type="button" data-scene="update" aria-pressed="false">New Version</button>
+      <button type="button" data-scene="push" aria-pressed="false">Notifications</button>
+      <button type="button" data-scene="toast" aria-pressed="false">Unsaved Work</button>
+    </div>
+  </div>
+  <div class="phone"><div class="screen" id="phone">
+    <pwa-app-bar inline heading="Leafy" back="never"><pwa-sync-status slot="end" state="saved" id="phone-sync"></pwa-sync-status></pwa-app-bar>
+    <div id="phone-offline"></div>
+    <div class="plants">
+      <p class="today">Today</p>
+      <article><span class="pot a"></span><div><b>Monstera</b><span>Water now, 300 ml</span></div><i class="todo"></i></article>
+      <article><span class="pot b"></span><div><b>Olive Tree</b><span>Turn to the sun</span></div><i class="done"></i></article>
+      <article><span class="pot c"></span><div><b>Snake Plant</b><span>Fertilizer, half a cap</span></div><i class="todo"></i></article>
+      <article><span class="pot d"></span><div><b>Basil</b><span>Pick the top leaves</span></div><i class="todo"></i></article>
+    </div>
+    <div class="over" id="phone-over"></div>
+    <pwa-tab-bar inline manual label="Leafy">
+      <a href="#phone" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Today</a>
+      <a href="#phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 12C12 7 15 4 20 4c0 5-3 8-8 8zM12 16c0-4-3-6-7-6 0 4 2 6 7 6z"/></svg>Plants</a>
+      <a href="#phone" data-badge="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20a2 2 0 0 0 4 0"/></svg>News</a>
+      <a href="#phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</a>
+    </pwa-tab-bar>
+  </div></div>
+</section>
+
+<section class="wrap" id="parts">
+  <div class="bar">
+    <h2>All Parts</h2>
+    <div class="controls">
+      <label>Language <select id="language"></select></label>
+      <div class="colors" role="group" aria-label="Color"></div>
+      <label>Corners <input type="range" id="radius" min="0" max="26" value="16"></label>
+    </div>
+  </div>
+  <div id="gallery"></div>
+</section>
+
+<section class="wrap start" id="start">
+  <h2>Get Started</h2>
+  <div class="cards">
+    <article><h3>React and shadcn/ui</h3><p>Copies the files into your project. They are yours to change, and they use your theme's colors.</p><pre><code>npx shadcn@latest add pwalive/pwa-ui/install-prompt</code></pre></article>
+    <article><h3>Any Website</h3><p>One script tag, then write the parts like normal HTML.</p><pre><code>&lt;script type="module" src="/pwa-ui.min.js"&gt;&lt;/script&gt;
+
+&lt;pwa-install-prompt&gt;&lt;/pwa-install-prompt&gt;</code></pre></article>
+    <article><h3>Vue, Svelte, Angular</h3><p>The parts are real HTML elements, so they work in every framework.</p><pre><code>npm install github:pwalive/pwa-ui
+
+import '@pwalive/pwa-ui'</code></pre></article>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>PWA UI is a free project by <a href="https://www.pwa.live/">pwa.live</a>, the independent reference for Progressive Web Apps.</p><pwa-store-badge href="https://www.pwa.live/directory/submit/" small-text="List your app on the"></pwa-store-badge></div></footer>
+<pwa-update-toast></pwa-update-toast>
+<pwa-offline-bar></pwa-offline-bar>
+</body>
+</html>
