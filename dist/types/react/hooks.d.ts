@@ -4,6 +4,8 @@ export declare const useInstall: () => {
     way: import("..").InstallWay;
     ready: boolean;
     installed: boolean;
+    direct: boolean;
+    known: boolean;
 };
 export declare const useOnline: () => boolean;
 export declare const useUpdate: () => {

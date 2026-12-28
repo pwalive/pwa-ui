@@ -26,7 +26,7 @@
     <h1>PWA UI</h1>
     <p class="lead">Ready-made parts that turn a website into an app people keep: install steps for every browser, safe updates, offline, notifications and more.</p>
     <div class="command"><code>npx shadcn@latest add pwalive/pwa-ui/all</code><button type="button" data-copy="npx shadcn@latest add pwalive/pwa-ui/all">Copy</button></div>
-    <p class="small">16 parts, 11 languages, no dependencies. React, Vue, Svelte and plain HTML. Free under the MIT license.</p>
+    <p class="small"><a href="#parts">21 parts</a>, 11 languages, no dependencies. React, Vue, Svelte and plain HTML. Free under the MIT license.</p>
     <div class="scenes" role="group" aria-label="What happens on the phone">
       <button type="button" data-scene="install" aria-pressed="true">Android Visitor</button>
       <button type="button" data-scene="iphone" aria-pressed="false">iPhone Visitor</button>
@@ -65,7 +65,13 @@
       <label>Corners <input type="range" id="radius" min="0" max="26" value="16"></label>
     </div>
   </div>
-  <div id="gallery"></div>
+  <div class="columns">
+    <nav class="list" id="list" aria-label="All Parts"></nav>
+    <div>
+      <button type="button" class="here" id="here" aria-haspopup="dialog"><b></b><span class="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg>All Parts</span></button>
+      <div id="gallery"></div>
+    </div>
+  </div>
 </section>
 
 <section class="wrap start" id="start">

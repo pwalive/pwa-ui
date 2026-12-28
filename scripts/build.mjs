@@ -47,7 +47,7 @@ const registry = { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 
   item('languages', 'Languages', 'The built-in words in ten more languages.', ['src/languages.ts']),
   item('all', 'Everything', 'All parts, all hooks and all languages.', ['src/react/index.ts', 'src/languages.ts'], theme),
 ] };
-const anchor = (title) => title.toLowerCase().replaceAll(' ', '-');
+const anchor = (title) => title.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replaceAll(' ', '-');
 const table = parts.map((part) => `| [${part.title}](docs/parts.md#${anchor(part.title)}) | ${part.text} |`).join('\n');
 const readme = read(join(root, 'README.md')).replace(/<!-- parts -->\n[\s\S]*<!-- \/parts -->/, () => `${table}\n`).replace(/(\| --- \| --- \|\n)(?:\| \[[\s\S]*?\|\n)+(?=\n)/, () => `| --- | --- |\n${table}\n`);
 const llms = `# PWA UI

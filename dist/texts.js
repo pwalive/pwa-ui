@@ -1,11 +1,11 @@
-/*! PWA UI 1.0.0 | MIT | https://github.com/pwalive/pwa-ui */
+/*! PWA UI 1.1.0 | MIT | https://github.com/pwalive/pwa-ui */
 import {
   addTexts,
   en,
   languages,
   onTexts,
   text
-} from "./shared/chunk-B76ZVYEN.js";
+} from "./shared/chunk-UVGHG33Q.js";
 export {
   addTexts,
   en,

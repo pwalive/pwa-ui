@@ -43,6 +43,15 @@ test('update: preventDefault() gives time to save first', async () => {
   assert.equal(await tab.run('asked'), true); assert.equal(await version(tab), 1); await tab.close();
 });
 
+test('settings: looks for a new version and starts it', async () => {
+  pages['/set.js'] = worker(1);
+  pages['/set/'] = page('<pwa-settings-screen only="update"></pwa-settings-screen><script>navigator.serviceWorker.register("/set.js", { scope: "/set/" }); window.mark = 1;</script>');
+  const tab = await site.browser.page(); await tab.goto(`${site.url}/set/`); const ready = () => until(() => tab.run('/set\\.js$/.test(navigator.serviceWorker.controller?.scriptURL)'), 'its own worker'); await ready(); await tab.goto(`${site.url}/set/`); await ready(); const part = inside(tab, 'pwa-settings-screen');
+  await until(() => part.has('[data-do="update"]'), 'the line'); await part.click('update'); await until(async () => /You have the newest version/.test(await part.text()), 'nothing new');
+  pages['/set.js'] = worker(2); await part.click('update'); await until(() => part.has('[data-do="restart"]'), 'a new version waits'); assert.equal(await version(tab), 1);
+  await tab.run('window.mark = "old"'); await part.click('restart'); await until(() => tab.run('window.mark === 1'), 'it starts again'); assert.equal(await version(tab), 2); await tab.close();
+});
+
 test('notifications: permission, subscription with topics, your server, and off again', async () => {
   const calls = []; const read = async (request) => { let body = ''; for await (const part of request) body += part; return body; };
   let answer = 201;
@@ -68,11 +77,13 @@ test('React: hydrates without warnings, sends events, hooks follow, controlled s
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const code = `
     import { useState } from 'react'; import { hydrateRoot } from 'react-dom/client'; import { renderToString } from 'react-dom/server';
-    import { InstallPrompt, OfflineBar, Sheet, SyncStatus, TabBar, ThemeSwitch, useInstall, useOnline, useSync, toast } from './dist/react/index.js';
+    import { DraftKeeper, InstallPrompt, OfflineBar, SettingsScreen, Sheet, SwipeRow, SyncStatus, TabBar, ThemeSwitch, useInstall, useOnline, useSync, toast } from './dist/react/index.js';
     const warnings = window.warnings = []; console.error = (...a) => warnings.push(a.map(String).join(' '));
     function App() {
-      const [open, setOpen] = useState(false); const [log, setLog] = useState('none'); const online = useOnline(); const { ready } = useInstall(); const { pending, setSync } = useSync();
+      const [open, setOpen] = useState(false); const [log, setLog] = useState('none'); const online = useOnline(); const { ready } = useInstall(); const { pending, setSync } = useSync(); const [words, setWords] = useState('');
       return <main><InstallPrompt name="React App" className="here" onInstallShown={() => setLog('shown')} onInstallDismissed={() => setLog('dismissed ' + open)} />
+        <DraftKeeper name="react"><form><input name="words" value={words} onChange={(e) => setWords(e.target.value)} /><input type="checkbox" name="box" /></form></DraftKeeper><i>{words}</i>
+        <SwipeRow full>Row<button slot="end">Delete</button></SwipeRow><SettingsScreen only="app,share" name="R"><a href="/">Me</a></SettingsScreen>
         <OfflineBar /><ThemeSwitch iconsOnly /><SyncStatus /><TabBar maxWidth={0}><a href="/">Home</a></TabBar>
         <button id="open" onClick={() => setOpen(true)}>Open</button><Sheet open={open} heading="Hi" onClosed={() => setOpen(false)}>Inside</Sheet>
         <button id="sync" onClick={() => setSync({ state: 'waiting', pending: pending + 1 })} /><output>{[log, online, ready, pending, open].join(' ')}</output></main>;
@@ -91,6 +102,9 @@ test('React: hydrates without warnings, sends events, hooks follow, controlled s
   await tab.run('document.querySelector("#open").click()'); await until(() => inside(tab, 'pwa-sheet').has('dialog:modal'), 'the sheet, a second time'); await inside(tab, 'pwa-sheet').click('close'); await until(async () => /false$/.test(await out()), 'closed again');
   await inside(tab, 'pwa-install-prompt').click('later'); await until(async () => /^dismissed false/.test(await out()), 'the newest handler runs');
   await tab.run('document.querySelector("#sync").click()'); await until(async () => /1 change waiting/.test(await inside(tab, 'pwa-sync-status').text()), 'one store for hook and part');
+  await tab.run(`(() => { const i = document.querySelector('[name=words]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, 'My words'); i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('[name=box]').click(); })()`); await pause(60);
+  assert.equal(await tab.run('document.querySelector("i").textContent'), 'My words'); assert.deepEqual(await tab.run('warnings'), []);
+  await tab.goto(`${site.url}/react`); await until(() => tab.run('document.querySelector("i").textContent === "My words"'), 'the draft reaches the state of React'); assert.equal(await tab.run('document.querySelector("[name=box]").checked'), true);
   assert.deepEqual(await tab.run('warnings'), []);
   await tab.close();
 });
@@ -101,5 +115,5 @@ for (const folder of ['demo', 'site']) test(`the ${folder} can be installed and 
   await tab.goto(`${site.url}/${folder}/`); await until(() => tab.run('Boolean(navigator.serviceWorker.controller)'), 'the worker');
   const { installabilityErrors } = await tab.call('Page.getInstallabilityErrors'); assert.deepEqual(installabilityErrors, []);
   await tab.call('Network.enable'); await tab.call('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-  await tab.goto(`${site.url}/${folder}/`); await until(() => tab.run('document.querySelectorAll(".part").length === 16'), 'the page'); assert.deepEqual(await tab.run('failed'), []); await tab.close();
+  await tab.goto(`${site.url}/${folder}/`); await until(() => tab.run('document.querySelectorAll(".part").length === 21'), 'the page'); assert.deepEqual(await tab.run('failed'), []); await tab.close();
 });

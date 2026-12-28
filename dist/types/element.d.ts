@@ -1,9 +1,10 @@
 import { type Store } from './core.js';
 import { type TextKey } from './texts.js';
 export declare const esc: (value: unknown) => string;
-declare const PATHS: Record<string, string>;
-export type IconName = keyof typeof PATHS;
+export declare const isIcon: (name: string) => boolean;
 export declare const icon: (name: string) => string;
+/** A number of bytes in words: "12 MB". */
+export declare function fileSize(bytes: number, language: string): string;
 /**
  * Floating messages ask for the place at the edge of the screen. Only the most important one gets it,
  * so a visitor never has an install offer and an update message on top of each other.
@@ -32,6 +33,7 @@ export declare abstract class PwaElement extends Host {
     /** Draws once, soon, however many things changed. */
     update(): void;
     private draw;
+    protected get look(): "light" | "dark";
     protected get language(): string;
     protected t(key: TextKey, values?: Record<string, string | number>): string;
     /** The same without escaping, for textContent. */

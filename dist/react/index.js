@@ -1,25 +1,35 @@
 'use client';
-/*! PWA UI 1.0.0 | MIT | https://github.com/pwalive/pwa-ui */
-import "../shared/chunk-2BT5KURJ.js";
-import "../shared/chunk-HA2XH4AC.js";
-import "../shared/chunk-LPU4WRDQ.js";
+/*! PWA UI 1.1.0 | MIT | https://github.com/pwalive/pwa-ui */
+import "../shared/chunk-GYL2D2AR.js";
+import "../shared/chunk-IXQP3HZY.js";
+import "../shared/chunk-IKD5EYWH.js";
+import "../shared/chunk-23TCZ4IK.js";
+import "../shared/chunk-GPKIWCZX.js";
+import "../shared/chunk-7H6ES5LQ.js";
+import "../shared/chunk-DL636YRP.js";
+import "../shared/chunk-UFKUI6FE.js";
 import {
   toast
-} from "../shared/chunk-CNPHUDCW.js";
-import "../shared/chunk-CPZ6SPR4.js";
-import "../shared/chunk-CFOSGOE7.js";
-import "../shared/chunk-YJEJNXRE.js";
-import "../shared/chunk-OCZWRKPB.js";
-import "../shared/chunk-GSDKYT2O.js";
-import "../shared/chunk-EEW7TZF6.js";
-import "../shared/chunk-R3SKQWT3.js";
-import "../shared/chunk-WI5545A5.js";
-import "../shared/chunk-GT5A7YXE.js";
-import "../shared/chunk-BRI62LYL.js";
-import "../shared/chunk-JGHHKPIJ.js";
-import "../shared/chunk-M7HDIF23.js";
-import "../shared/chunk-F6VTD7P5.js";
-import "../shared/chunk-XAWP2EPT.js";
+} from "../shared/chunk-GM7QMULM.js";
+import "../shared/chunk-TRPWADDM.js";
+import "../shared/chunk-SMNBIIBF.js";
+import "../shared/chunk-NF5KOWLC.js";
+import "../shared/chunk-GEOFUU5L.js";
+import "../shared/chunk-5PDR4BF4.js";
+import "../shared/chunk-YV3233GO.js";
+import "../shared/chunk-CD4PCRPH.js";
+import "../shared/chunk-CCP7P5V4.js";
+import {
+  readManifest
+} from "../shared/chunk-Q67VNKJS.js";
+import "../shared/chunk-GH5UUJ6J.js";
+import "../shared/chunk-FKMDJQ7C.js";
+import "../shared/chunk-4YMHI5GG.js";
+import "../shared/chunk-2HJOIKPW.js";
+import {
+  clearDrafts
+} from "../shared/chunk-4Z22PY4O.js";
+import "../shared/chunk-V7Y6GA67.js";
 import {
   applyUpdate,
   awakeStore,
@@ -39,10 +49,10 @@ import {
   turnOnPush,
   updateStore,
   watchUpdates
-} from "../shared/chunk-B5RFYC32.js";
+} from "../shared/chunk-QVWCE453.js";
 import {
   addTexts
-} from "../shared/chunk-B76ZVYEN.js";
+} from "../shared/chunk-UVGHG33Q.js";
 
 // src/react/hooks.ts
 import { useEffect as useEffect2 } from "react";
@@ -50,12 +60,12 @@ import { useEffect as useEffect2 } from "react";
 // src/react/wrap.tsx
 import { createElement, useEffect, useRef, useSyncExternalStore } from "react";
 var dashed = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-function wrap(tag) {
+function wrap(tag, always = {}) {
   return function Part({ ref, ...props }) {
     const own = useRef(null);
     const latest = useRef({});
     latest.current = props;
-    const attributes = { suppressHydrationWarning: true };
+    const attributes = { ...always, suppressHydrationWarning: true };
     for (const [name, value] of Object.entries(props)) {
       if (name === "children" || name === "style" || name === "id" || name === "lang" || name === "slot") attributes[name] = value;
       else if (name === "className") attributes.class = value;
@@ -76,6 +86,9 @@ function wrap(tag) {
       });
       return () => stops.forEach((stop) => stop());
     }, [events]);
+    useEffect(() => {
+      own.current?.restore?.();
+    }, []);
     return createElement(tag, { ...attributes, ref: (element) => {
       own.current = element;
       if (typeof ref === "function") ref(element);
@@ -88,7 +101,12 @@ function useStore(store) {
 }
 
 // src/react/hooks.ts
-var useInstall = () => ({ ...useStore(installStore), install });
+var useInstall = () => {
+  useEffect2(() => {
+    void readManifest();
+  }, []);
+  return { ...useStore(installStore), install };
+};
 var useOnline = () => useStore(networkStore).online;
 var useUpdate = () => {
   useEffect2(() => {
@@ -112,11 +130,20 @@ var InstallPrompt = wrap("pwa-install-prompt");
 // src/react/install-button.tsx
 var InstallButton = wrap("pwa-install-button");
 
+// src/react/phone-link.tsx
+var PhoneLink = wrap("pwa-phone-link");
+
 // src/react/update-toast.tsx
 var UpdateToast = wrap("pwa-update-toast");
 
 // src/react/offline-bar.tsx
 var OfflineBar = wrap("pwa-offline-bar");
+
+// src/react/draft-keeper.tsx
+var DraftKeeper = wrap("pwa-draft-keeper", { "data-wait": "" });
+
+// src/react/whats-new.tsx
+var WhatsNew = wrap("pwa-whats-new");
 
 // src/react/push-prompt.tsx
 var PushPrompt = wrap("pwa-push-prompt");
@@ -136,11 +163,17 @@ var Sheet = wrap("pwa-sheet");
 // src/react/toaster.tsx
 var Toaster = wrap("pwa-toaster");
 
+// src/react/swipe-row.tsx
+var SwipeRow = wrap("pwa-swipe-row");
+
 // src/react/pull-refresh.tsx
 var PullRefresh = wrap("pwa-pull-refresh");
 
 // src/react/sync-status.tsx
 var SyncStatus = wrap("pwa-sync-status");
+
+// src/react/settings-screen.tsx
+var SettingsScreen = wrap("pwa-settings-screen");
 
 // src/react/storage-meter.tsx
 var StorageMeter = wrap("pwa-storage-meter");
@@ -156,21 +189,27 @@ var StoreBadge = wrap("pwa-store-badge");
 export {
   AppBar,
   AwakeSwitch,
+  DraftKeeper,
   InstallButton,
   InstallPrompt,
   OfflineBar,
+  PhoneLink,
   PullRefresh,
   PushPrompt,
+  SettingsScreen,
   ShareButton,
   Sheet,
   StorageMeter,
   StoreBadge,
+  SwipeRow,
   SyncStatus,
   TabBar,
   ThemeSwitch,
   Toaster,
   UpdateToast,
+  WhatsNew,
   addTexts,
+  clearDrafts,
   setAppBadge,
   setSync,
   share,

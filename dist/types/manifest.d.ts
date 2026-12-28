@@ -1,6 +1,7 @@
 export interface AppInfo {
     name: string;
-    icon: string;
+    icon: string; /** Where the app starts. */
+    start: string;
     description: string;
     screenshots: {
         src: string;

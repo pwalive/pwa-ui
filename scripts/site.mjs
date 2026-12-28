@@ -13,7 +13,7 @@ const HEAD = `<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${ADDRESS}">
 <meta property="og:title" content="${TITLE}">
-<meta property="og:description" content="Try 16 free parts in your browser: install prompt, update message, offline bar and more.">
+<meta property="og:description" content="Try 21 free parts in your browser: install prompt, update message, offline bar and more.">
 <meta property="og:image" content="${ADDRESS}img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">`;
 

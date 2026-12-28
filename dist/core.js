@@ -1,9 +1,11 @@
-/*! PWA UI 1.0.0 | MIT | https://github.com/pwalive/pwa-ui */
+/*! PWA UI 1.1.0 | MIT | https://github.com/pwalive/pwa-ui */
 "use client";
 import {
+  allowDirectInstall,
   applyUpdate,
   awakeStore,
   checkConnection,
+  checkForUpdate,
   createStore,
   detectDevice,
   inBrowser,
@@ -28,11 +30,13 @@ import {
   turnOnPush,
   updateStore,
   watchUpdates
-} from "./shared/chunk-B5RFYC32.js";
+} from "./shared/chunk-QVWCE453.js";
 export {
+  allowDirectInstall,
   applyUpdate,
   awakeStore,
   checkConnection,
+  checkForUpdate,
   createStore,
   detectDevice,
   inBrowser,

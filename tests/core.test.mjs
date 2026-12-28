@@ -1,6 +1,10 @@
 // The rules that need no browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 import { createStore, detectDevice, installStore, manualWay } from '../dist/core.js';
 import { addTexts, text } from '../dist/texts.js';
 
@@ -54,9 +58,23 @@ test('words: region, then language, then English, and your own', () => {
   assert.equal(text('xx', 'install_title', { name: 'A{b}' }), 'Install A{b}');
 });
 
+test('QR codes: the same as those of a known library, at all 20 sizes', async () => {
+  const made = await build({ entryPoints: [fileURLToPath(new URL('../src/qr.ts', import.meta.url))], write: false, format: 'esm', charset: 'utf8' });
+  const { qrCode, qrPicture } = await import(`data:text/javascript;base64,${Buffer.from(made.outputFiles[0].contents).toString('base64')}`);
+  // qr.json has the fingerprints of the codes from the Python library "qrcode", one for each of the 8 allowed patterns.
+  for (const { size, text: words, prints } of JSON.parse(readFileSync(new URL('./qr.json', import.meta.url)))) {
+    const code = qrCode(words);
+    assert.equal(code.length, size * 4 + 17, words);
+    const print = createHash('sha256').update(code.map((row) => row.map(Number).join('')).join('\n')).digest('hex').slice(0, 16);
+    assert.ok(prints.includes(print), `size ${size}`);
+  }
+  assert.equal(qrCode('x'.repeat(667)), null, 'too long for phones to read well');
+  assert.match(qrPicture(qrCode('a'), 'Label'), /^<svg viewBox="-4 -4 29 29" role="img" aria-label="Label"/);
+});
+
 test('everything loads on a server', async () => {
   for (const file of ['index', 'languages', 'react/index', 'pwa-ui.min']) await import(`../dist/${file}.js`);
-  assert.deepEqual(installStore.get(), { way: 'none', ready: false, installed: false });
+  assert.deepEqual(installStore.get(), { way: 'none', ready: false, installed: false, direct: false, known: false });
 });
 
 test('React draws every part on the server', async () => {

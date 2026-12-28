@@ -1,6 +1,6 @@
 {
   "name": "@pwalive/pwa-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ready-made app parts for the web: install prompt, update message, offline bar, notification question, tab bar and more. For React, Vue, Svelte and plain HTML.",
   "type": "module",
   "sideEffects": true,

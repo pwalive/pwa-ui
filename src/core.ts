@@ -86,6 +86,10 @@ export interface InstallState {
   /** The browser has offered its install window. */
   ready: boolean;
   installed: boolean;
+  /** Chrome and Edge from version 158 on computers open their install window at any time, also after a "no". */
+  direct: boolean;
+  /** It was installed from this browser before. A tab only knows that much: people can remove an app without telling it. */
+  known: boolean;
 }
 
 /** Which steps fit a device whose browser has not offered its own install window. */
@@ -99,19 +103,48 @@ export function manualWay({ os, browser, version, inApp }: Device): InstallWay {
 }
 
 let installEvent: InstallEvent | null = null;
-export const installStore = createStore<InstallState>({ way: 'none', ready: false, installed: false });
+export const installStore = createStore<InstallState>({ way: 'none', ready: false, installed: false, direct: false, known: false });
 
 /**
- * Opens the browser's install window. Call it from a click.
+ * Opens the browser's install window. Call it from a click, with nothing awaited before it.
  * 'unavailable' means: this browser has none, show steps instead.
  */
 export async function install(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
   const event = installEvent;
-  if (!event) return 'unavailable';
-  installEvent = null;                                                           // each event works once
-  installStore.set({ ready: false, way: 'none' });
-  await event.prompt();
-  return (await event.userChoice).outcome;
+  const { direct } = installStore.get();
+  if (event) {
+    installEvent = null;                                                         // each event works once
+    installStore.set({ ready: false, way: direct ? 'prompt' : 'none' });
+    await event.prompt();
+    return (await event.userChoice).outcome;
+  }
+  if (!direct) return 'unavailable';
+  try {
+    await (navigator as InstallNavigator).install!();                            // also fine for an app that is there already: the browser offers to open it
+    remember(true);
+    return 'accepted';
+  } catch (error) {
+    if ((error as Error).name === 'AbortError') return 'dismissed';
+    console.warn('PWA UI: the browser refused to open its install window.', error);
+    installStore.set({ direct: false, way: 'none' });                            // no dead button
+    return 'unavailable';
+  }
+}
+
+interface InstallNavigator { install?: () => Promise<unknown> }
+/**
+ * Turns on `navigator.install()`, where the browser has it. The browser wants an `id` in the manifest for this,
+ * so readManifest() calls it when it finds one. Without the parts: call it yourself.
+ */
+export function allowDirectInstall() {
+  if (!inBrowser || typeof (navigator as InstallNavigator).install !== 'function' || window !== window.top || !isSecureContext) return;
+  const { installed, way } = installStore.get();
+  if (!installed) installStore.set({ direct: true, way: way === 'none' ? 'prompt' : way });
+}
+function remember(known: boolean) {
+  if (known === installStore.get().known) return;
+  memory.write('installed', known ? '1' : null);
+  installStore.set({ known });
 }
 
 let ownOffer = false;
@@ -121,6 +154,7 @@ export function offerInstallMyself() { ownOffer = true; }
 function takeInstallEvent(event: Event) {
   if (ownOffer) event.preventDefault();
   installEvent = event as InstallEvent;
+  remember(false);                                                               // the browser only offers what is not installed
   installStore.set({ ready: true, way: 'prompt' });
 }
 
@@ -191,6 +225,17 @@ export function applyUpdate() {
   pressed = true;
   updateStore.set({ state: 'working' });
   waiting.postMessage(updateMessage);
+}
+
+/** Asks your server for a new version now. 'ready': one waits, and updateStore knows. 'none': the page has no service worker. */
+export async function checkForUpdate(): Promise<'ready' | 'current' | 'failed' | 'none'> {
+  const found = inBrowser && 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
+  if (!found) return 'none';
+  void watchUpdates(found);
+  try { await found.update(); } catch { return 'failed'; }
+  const worker = found.installing;
+  if (worker) await new Promise<void>((done) => { worker.addEventListener('statechange', () => { if (worker.state !== 'installing') setTimeout(done); }); });
+  return found.waiting || updateStore.get().state !== 'none' ? 'ready' : 'current';
 }
 
 // ---------------------------------------------------------------- notifications
@@ -312,10 +357,10 @@ if (inBrowser) {
   networkStore.set({ online: navigator.onLine });
   addEventListener('online', () => setOnline(true));
   addEventListener('offline', () => setOnline(false));
-  installStore.set({ installed: isInstalledApp(), way: isInstalledApp() ? 'none' : manualWay(detectDevice()) });
+  installStore.set({ installed: isInstalledApp(), way: isInstalledApp() ? 'none' : manualWay(detectDevice()), known: memory.read('installed') === '1' });
   if (window.pwaInstallEvent) takeInstallEvent(window.pwaInstallEvent);
   addEventListener('beforeinstallprompt', takeInstallEvent);
-  addEventListener('appinstalled', () => { installEvent = null; installStore.set({ installed: true, ready: false, way: 'none' }); });
+  addEventListener('appinstalled', () => { installEvent = null; remember(true); installStore.set({ installed: true, ready: false, direct: false, way: 'none' }); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && awakeStore.get().on) void takeLock(); });
   const saved = memory.read('theme');
   if (saved === 'light' || saved === 'dark') setTheme(saved, false);

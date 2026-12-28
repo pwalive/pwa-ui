@@ -13,17 +13,22 @@ Rules for using it:
 
 - [Install Prompt](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#install-prompt) (install-prompt): Offers the app. Opens the browser's own install window, or shows drawn steps on iPhone, iPad, Mac and Firefox.
 - [Install Button](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#install-button) (install-button): A button for menus and settings. Not there when the app cannot be installed.
+- [Continue on Your Phone](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#continue-on-your-phone) (phone-link): Shows the page as a QR code on computers, so that people go on and install on their phone.
 - [Store Badge](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#store-badge) (store-badge): Links to your app's page on the PWA Store at pwa.live.
 - [Update Message](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#update-message) (update-toast): Says that a new version is ready and restarts the app after a yes. Never reloads over somebody's work.
 - [Offline Bar](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#offline-bar) (offline-bar): A calm line while there is no connection, and a short "Back online" afterwards.
 - [Sync Status](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#sync-status) (sync-status): Shows whether changes have reached the server: saved, saving, waiting or failed.
+- [Keep My Draft](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#keep-my-draft) (draft-keeper): Brings back what somebody wrote in a form after a reload, a crash or a closed tab. Never keeps passwords.
 - [Notification Question](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#notification-question) (push-prompt): Asks in your words before the browser does, with topics, and explains what to do on iPhone or when blocked.
+- [What's New](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#whats-new) (whats-new): Tells people once after an update what they can do now. New visitors are left alone.
 - [Share Button](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#share-button) (share-button): Opens the share window of the device, or copies the link where there is none.
 - [Tab Bar](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#tab-bar) (tab-bar): The bottom menu of a phone app, with badges. Works before any script runs.
 - [App Bar](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#app-bar) (app-bar): The top bar with the back button that installed apps are missing.
 - [Sheet](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#sheet) (sheet): A window from the bottom that people can pull down. Centered on wide screens.
 - [Toasts](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#toasts) (toaster): Short messages with one line of code: toast('Saved').
+- [Swipe Row](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#swipe-row) (swipe-row): A list row with buttons behind it, as in the mail app of a phone. Works with mouse and keyboard too.
 - [Pull to Refresh](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#pull-to-refresh) (pull-refresh): Pull down to load again, only in the installed app, where the reload button is missing.
+- [Settings Screen](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#settings-screen) (settings-screen): The whole settings page of an app in one element: install, notifications, look, storage, updates and your own links.
 - [Theme Switch](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#theme-switch) (theme-switch): System, light or dark, remembered on the device.
 - [Keep Screen On](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#keep-screen-on) (awake-switch): Stops the screen from turning off: for recipes, tickets and timers.
 - [Storage Meter](https://github.com/pwalive/pwa-ui/blob/main/docs/parts.md#storage-meter) (storage-meter): Shows how much the app keeps on the device, and protects it from being cleared.

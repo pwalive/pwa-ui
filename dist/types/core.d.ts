@@ -36,15 +36,24 @@ export interface InstallState {
     /** The browser has offered its install window. */
     ready: boolean;
     installed: boolean;
+    /** Chrome and Edge from version 158 on computers open their install window at any time, also after a "no". */
+    direct: boolean;
+    /** It was installed from this browser before. A tab only knows that much: people can remove an app without telling it. */
+    known: boolean;
 }
 /** Which steps fit a device whose browser has not offered its own install window. */
 export declare function manualWay({ os, browser, version, inApp }: Device): InstallWay;
 export declare const installStore: Store<InstallState>;
 /**
- * Opens the browser's install window. Call it from a click.
+ * Opens the browser's install window. Call it from a click, with nothing awaited before it.
  * 'unavailable' means: this browser has none, show steps instead.
  */
 export declare function install(): Promise<'accepted' | 'dismissed' | 'unavailable'>;
+/**
+ * Turns on `navigator.install()`, where the browser has it. The browser wants an `id` in the manifest for this,
+ * so readManifest() calls it when it finds one. Without the parts: call it yourself.
+ */
+export declare function allowDirectInstall(): void;
 /** From now on your page offers the install, so the browser's own small bar stays away. The install parts call this. */
 export declare function offerInstallMyself(): void;
 export interface NetworkState {
@@ -69,6 +78,8 @@ export declare function watchUpdates(registration?: ServiceWorkerRegistration | 
 }): Promise<void>;
 /** Starts the waiting version and reloads this page. */
 export declare function applyUpdate(): void;
+/** Asks your server for a new version now. 'ready': one waits, and updateStore knows. 'none': the page has no service worker. */
+export declare function checkForUpdate(): Promise<'ready' | 'current' | 'failed' | 'none'>;
 export type PushStatus = 'unknown' | 'off' | 'on' | 'blocked' | 'install-first' | 'unsupported';
 export declare const pushStore: Store<{
     status: PushStatus;

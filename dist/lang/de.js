@@ -1,3 +1,3 @@
-/*! PWA UI 1.0.0 | MIT | https://github.com/pwalive/pwa-ui */
-import "../shared/chunk-TICOKZ53.js";
-import "../shared/chunk-B76ZVYEN.js";
+/*! PWA UI 1.1.0 | MIT | https://github.com/pwalive/pwa-ui */
+import "../shared/chunk-RDRVRIVV.js";
+import "../shared/chunk-UVGHG33Q.js";

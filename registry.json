@@ -147,6 +147,75 @@
       ]
     },
     {
+      "name": "phone-link",
+      "type": "registry:component",
+      "title": "Continue on Your Phone",
+      "description": "Shows the page as a QR code on computers, so that people go on and install on their phone.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/phone-link.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/phone-link.ts"
+        },
+        {
+          "path": "src/qr.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/qr.ts"
+        },
+        {
+          "path": "src/react/phone-link.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/phone-link.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
       "name": "store-badge",
       "type": "registry:component",
       "title": "Store Badge",
@@ -383,6 +452,65 @@
       ]
     },
     {
+      "name": "draft-keeper",
+      "type": "registry:component",
+      "title": "Keep My Draft",
+      "description": "Brings back what somebody wrote in a form after a reload, a crash or a closed tab. Never keeps passwords.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/draft-keeper.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/draft-keeper.ts"
+        },
+        {
+          "path": "src/react/draft-keeper.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/draft-keeper.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
       "name": "push-prompt",
       "type": "registry:component",
       "title": "Notification Question",
@@ -448,6 +576,75 @@
           "path": "src/react/push-prompt.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/push-prompt.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "whats-new",
+      "type": "registry:component",
+      "title": "What's New",
+      "description": "Tells people once after an update what they can do now. New visitors are left alone.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/whats-new.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/whats-new.ts"
+        },
+        {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
+          "path": "src/react/whats-new.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/whats-new.tsx"
         },
         {
           "path": "src/react/wrap.tsx",
@@ -762,6 +959,65 @@
       ]
     },
     {
+      "name": "swipe-row",
+      "type": "registry:component",
+      "title": "Swipe Row",
+      "description": "A list row with buttons behind it, as in the mail app of a phone. Works with mouse and keyboard too.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/swipe-row.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/swipe-row.ts"
+        },
+        {
+          "path": "src/react/swipe-row.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/swipe-row.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
       "name": "pull-refresh",
       "type": "registry:component",
       "title": "Pull to Refresh",
@@ -807,6 +1063,100 @@
           "path": "src/react/pull-refresh.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/pull-refresh.tsx"
+        },
+        {
+          "path": "src/react/wrap.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/wrap.tsx"
+        },
+        {
+          "path": "src/texts.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/texts.ts"
+        }
+      ]
+    },
+    {
+      "name": "settings-screen",
+      "type": "registry:component",
+      "title": "Settings Screen",
+      "description": "The whole settings page of an app in one element: install, notifications, look, storage, updates and your own links.",
+      "css": {
+        ":root, .dark": {
+          "--pwa-accent": "var(--primary)",
+          "--pwa-on-accent": "var(--primary-foreground)",
+          "--pwa-bg": "var(--popover)",
+          "--pwa-bg-dark": "var(--popover)",
+          "--pwa-text": "var(--popover-foreground)",
+          "--pwa-text-dark": "var(--popover-foreground)",
+          "--pwa-soft": "var(--muted-foreground)",
+          "--pwa-soft-dark": "var(--muted-foreground)",
+          "--pwa-line": "var(--border)",
+          "--pwa-line-dark": "var(--border)",
+          "--pwa-pale": "var(--muted)",
+          "--pwa-pale-dark": "var(--muted)",
+          "--pwa-link": "var(--foreground)",
+          "--pwa-link-dark": "var(--foreground)",
+          "--pwa-bad": "var(--destructive)",
+          "--pwa-bad-dark": "var(--destructive)",
+          "--pwa-radius": "calc(var(--radius) * 1.4)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/core.ts"
+        },
+        {
+          "path": "src/dialog.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/dialog.ts"
+        },
+        {
+          "path": "src/element.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/element.ts"
+        },
+        {
+          "path": "src/elements/install-button.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-button.ts"
+        },
+        {
+          "path": "src/elements/install-prompt.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/install-prompt.ts"
+        },
+        {
+          "path": "src/elements/phone-link.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/phone-link.ts"
+        },
+        {
+          "path": "src/elements/settings-screen.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/settings-screen.ts"
+        },
+        {
+          "path": "src/elements/theme-switch.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/theme-switch.ts"
+        },
+        {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
+          "path": "src/qr.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/qr.ts"
+        },
+        {
+          "path": "src/react/settings-screen.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/settings-screen.tsx"
         },
         {
           "path": "src/react/wrap.tsx",
@@ -1009,6 +1359,11 @@
           "target": "components/pwa-ui/core.ts"
         },
         {
+          "path": "src/manifest.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/manifest.ts"
+        },
+        {
           "path": "src/react/hooks.ts",
           "type": "registry:component",
           "target": "components/pwa-ui/react/hooks.ts"
@@ -1141,6 +1496,11 @@
           "target": "components/pwa-ui/elements/awake-switch.ts"
         },
         {
+          "path": "src/elements/draft-keeper.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/draft-keeper.ts"
+        },
+        {
           "path": "src/elements/install-button.ts",
           "type": "registry:component",
           "target": "components/pwa-ui/elements/install-button.ts"
@@ -1156,6 +1516,11 @@
           "target": "components/pwa-ui/elements/offline-bar.ts"
         },
         {
+          "path": "src/elements/phone-link.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/phone-link.ts"
+        },
+        {
           "path": "src/elements/pull-refresh.ts",
           "type": "registry:component",
           "target": "components/pwa-ui/elements/pull-refresh.ts"
@@ -1164,6 +1529,11 @@
           "path": "src/elements/push-prompt.ts",
           "type": "registry:component",
           "target": "components/pwa-ui/elements/push-prompt.ts"
+        },
+        {
+          "path": "src/elements/settings-screen.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/settings-screen.ts"
         },
         {
           "path": "src/elements/share-button.ts",
@@ -1184,6 +1554,11 @@
           "path": "src/elements/store-badge.ts",
           "type": "registry:component",
           "target": "components/pwa-ui/elements/store-badge.ts"
+        },
+        {
+          "path": "src/elements/swipe-row.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/swipe-row.ts"
         },
         {
           "path": "src/elements/sync-status.ts",
@@ -1209,6 +1584,11 @@
           "path": "src/elements/update-toast.ts",
           "type": "registry:component",
           "target": "components/pwa-ui/elements/update-toast.ts"
+        },
+        {
+          "path": "src/elements/whats-new.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/elements/whats-new.ts"
         },
         {
           "path": "src/lang/de.ts",
@@ -1271,6 +1651,11 @@
           "target": "components/pwa-ui/manifest.ts"
         },
         {
+          "path": "src/qr.ts",
+          "type": "registry:component",
+          "target": "components/pwa-ui/qr.ts"
+        },
+        {
           "path": "src/react/app-bar.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/app-bar.tsx"
@@ -1279,6 +1664,11 @@
           "path": "src/react/awake-switch.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/awake-switch.tsx"
+        },
+        {
+          "path": "src/react/draft-keeper.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/draft-keeper.tsx"
         },
         {
           "path": "src/react/hooks.ts",
@@ -1306,6 +1696,11 @@
           "target": "components/pwa-ui/react/offline-bar.tsx"
         },
         {
+          "path": "src/react/phone-link.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/phone-link.tsx"
+        },
+        {
           "path": "src/react/pull-refresh.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/pull-refresh.tsx"
@@ -1314,6 +1709,11 @@
           "path": "src/react/push-prompt.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/push-prompt.tsx"
+        },
+        {
+          "path": "src/react/settings-screen.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/settings-screen.tsx"
         },
         {
           "path": "src/react/share-button.tsx",
@@ -1334,6 +1734,11 @@
           "path": "src/react/store-badge.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/store-badge.tsx"
+        },
+        {
+          "path": "src/react/swipe-row.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/swipe-row.tsx"
         },
         {
           "path": "src/react/sync-status.tsx",
@@ -1359,6 +1764,11 @@
           "path": "src/react/update-toast.tsx",
           "type": "registry:component",
           "target": "components/pwa-ui/react/update-toast.tsx"
+        },
+        {
+          "path": "src/react/whats-new.tsx",
+          "type": "registry:component",
+          "target": "components/pwa-ui/react/whats-new.tsx"
         },
         {
           "path": "src/react/wrap.tsx",

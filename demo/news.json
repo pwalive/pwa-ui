@@ -1,0 +1,11 @@
+[
+  {
+    "version": "2.1.0",
+    "date": "2026-12-28",
+    "items": [
+      { "icon": "moon", "title": "Dark Mode", "text": "Easier on your eyes when you water at night." },
+      { "icon": "bell", "title": "Reminders You Choose", "text": "Pick the plants you want to hear about." },
+      { "icon": "download", "title": "Works Without a Connection", "text": "Your plants are there, also in the cellar." }
+    ]
+  }
+]

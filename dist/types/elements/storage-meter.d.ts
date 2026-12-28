@@ -9,7 +9,6 @@ export declare class StorageMeter extends PwaElement {
     private data;
     protected connected(): void;
     refresh(): Promise<void>;
-    private size;
     protected html(): string;
     protected act(): Promise<void>;
 }

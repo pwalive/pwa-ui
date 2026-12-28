@@ -1,0 +1,55 @@
+/*! PWA UI 1.1.0 | MIT | https://github.com/pwalive/pwa-ui */
+import {
+  PwaElement,
+  define,
+  icon
+} from "./chunk-V7Y6GA67.js";
+import {
+  memory,
+  setTheme,
+  themeStore
+} from "./chunk-QVWCE453.js";
+
+// src/elements/theme-switch.ts
+var CHOICES = [["system", "screen"], ["light", "sun"], ["dark", "moon"]];
+var ThemeSwitch = class extends PwaElement {
+  static css = `:host{display:inline-block;max-width:100%}
+div{display:inline-flex;max-width:100%;gap:2px;padding:4px;border-radius:calc(var(--_radius)*.8);background:var(--_pale);border:1px solid var(--_line)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:5px 13px;border:0;border-radius:calc(var(--_radius)*.6);background:none;color:var(--_soft);font-size:14.5px;font-weight:600;min-width:0}button .i{width:18px;height:18px}
+button:hover{color:var(--_text)}[aria-checked="true"]{background:var(--_bg);color:var(--_text);box-shadow:0 1px 3px rgb(0 0 0/.16)}`;
+  static observedAttributes = ["icons-only", "theme"];
+  stores = [themeStore];
+  connected() {
+    const saved = memory.read("theme");
+    setTheme(saved === "light" || saved === "dark" ? saved : "system", false);
+    this.root.addEventListener("keydown", this.keys);
+  }
+  disconnected() {
+    this.root.removeEventListener("keydown", this.keys);
+  }
+  keys = (event) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = CHOICES[(CHOICES.findIndex(([id]) => id === themeStore.get().theme) + step + CHOICES.length) % CHOICES.length][0];
+    this.act(next);
+    queueMicrotask(() => this.root.querySelector(`[data-do="${next}"]`)?.focus());
+  };
+  html() {
+    const now = themeStore.get().theme;
+    const small = this.hasAttribute("icons-only");
+    return `<div role="radiogroup" aria-label="${this.t("theme")}">${CHOICES.map(([id, picture]) => {
+      const label = this.t(`theme_${id}`);
+      return `<button type="button" role="radio" aria-checked="${id === now}" tabindex="${id === now ? 0 : -1}" data-do="${id}"${small ? ` aria-label="${label}" title="${label}"` : ""}>${icon(picture)}${small ? "" : label}</button>`;
+    }).join("")}</div>`;
+  }
+  act(name) {
+    setTheme(name);
+    this.send("theme", name);
+  }
+};
+define("pwa-theme-switch", ThemeSwitch);
+
+export {
+  ThemeSwitch
+};

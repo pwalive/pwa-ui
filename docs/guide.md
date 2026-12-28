@@ -57,14 +57,16 @@ The same logic, for your own design:
 import { install, installStore, manualWay, detectDevice } from '@pwalive/pwa-ui/core';
 
 installStore.subscribe(() => {
-  const { ready, installed, way } = installStore.get();
+  const { ready, installed, way } = installStore.get(); // way: 'prompt', 'ios-safari', … or 'none'
 });
 button.onclick = async () => {
   if (await install() === 'unavailable') showSteps(manualWay(detectDevice()));
 };
 ```
 
-Also there: `networkStore`, `checkConnection`, `updateStore`, `watchUpdates`, `applyUpdate`, `pushStore`, `turnOnPush`, `turnOffPush`, `share`, `setAppBadge`, `keepAwake`, `setTheme`, `readStorage`, `setSync`.
+`allowDirectInstall()` turns on the browser's install function, which Chrome and Edge have from version 158 on computers. Call it when your manifest has an `id`. The parts and `useInstall` do this by themselves.
+
+Also there: `networkStore`, `checkConnection`, `updateStore`, `watchUpdates`, `checkForUpdate`, `applyUpdate`, `pushStore`, `turnOnPush`, `turnOffPush`, `share`, `setAppBadge`, `keepAwake`, `setTheme`, `readStorage`, `setSync`.
 
 **If your scripts load late**, catch the browser's install event early. Put this in a small file in `<head>`:
 
@@ -77,7 +79,7 @@ addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); win
 ```jsx
 import { useInstall, useOnline, useUpdate, usePush, useAwake, useTheme, useSync } from '@pwalive/pwa-ui/react';
 
-const { ready, installed, install } = useInstall();
+const { way, installed, install } = useInstall(); // show your button when way is not "none"
 const online = useOnline();
 const { state, apply } = useUpdate();
 const { status, turnOn, turnOff } = usePush();
@@ -124,13 +126,14 @@ export default function Layout({ children }) {
 
 ## Security policy
 
-The parts run under a strict Content-Security-Policy without `unsafe-inline`. The demo uses one. They load nothing from other addresses, set no cookies and send nothing anywhere. In `localStorage` they keep only what they need: the number of visits, "Not Now" and the chosen look, all under `pwa-ui:`.
+The parts run under a strict Content-Security-Policy without `unsafe-inline`. The demo uses one. They load nothing from other addresses, set no cookies and send nothing anywhere. In `localStorage` they keep only what they need: the number of visits, "Not Now", the chosen look, the last version that was shown, whether the app was installed, and drafts when you use [Keep My Draft](parts.md#keep-my-draft). All of it is under `pwa-ui:`.
 
 ## What works where
 
 | | Chrome, Edge, Samsung | Safari on iPhone and iPad | Safari on Mac | Firefox |
 | --- | --- | --- | --- | --- |
 | Install | The browser's window | Drawn steps | Drawn steps, from version 17 | Steps on Android, and on Windows from version 143 |
+| Install again after a "no" | On computers, from version 158 | Drawn steps | Drawn steps | Steps |
 | Update message | Yes | Yes | Yes | Yes |
 | Notifications | Yes | In the installed app, from iOS 16.4 | Yes | Yes |
 | Share | The device window, or copy | The device window | The device window | Copy on computers |

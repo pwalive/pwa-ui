@@ -9,6 +9,8 @@ export const esc = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (
 
 const PATHS: Record<string, string> = {
   close: 'M6 6l12 12M18 6L6 18',
+  open: 'M13 4.500h6.500V11M19 5l-8 8M10 5.500H7A2.500 2.500 0 0 0 4.500 8v9A2.500 2.500 0 0 0 7 19.500h9a2.500 2.500 0 0 0 2.500-2.500v-3',
+  edit: 'M4.500 19.500l1-4.300L16 4.700a1.900 1.900 0 0 1 2.700 0l.6.6a1.900 1.900 0 0 1 0 2.700L8.800 18.500zM14 6.700l3.300 3.300',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   download: 'M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14',
   share: 'M12 15V3.5M8.2 7L12 3.2 15.8 7M7 10.5H5.8A1.8 1.8 0 0 0 4 12.300v6.900A1.800 1.800 0 0 0 5.800 21h12.400a1.800 1.800 0 0 0 1.800-1.800v-6.900a1.800 1.800 0 0 0-1.800-1.800H17',
@@ -38,8 +40,14 @@ const PATHS: Record<string, string> = {
   moon: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z',
   screen: 'M5 4.500h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM9 20.500h6M12 16.500v4',
 };
-export type IconName = keyof typeof PATHS;
+export const isIcon = (name: string) => Object.hasOwn(PATHS, name);
 export const icon = (name: string) => `<svg class="i${name === 'more' ? ' dots' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name] ?? ''}"/></svg>`;
+
+/** A number of bytes in words: "12 MB". */
+export function fileSize(bytes: number, language: string) {
+  const step = bytes >= 1e9 ? [1e9, 'gigabyte'] as const : bytes >= 1e6 ? [1e6, 'megabyte'] as const : [1e3, 'kilobyte'] as const;
+  return new Intl.NumberFormat(language, { style: 'unit', unit: step[1], unitDisplay: 'short', maximumFractionDigits: bytes / step[0] < 10 ? 1 : 0 }).format(bytes / step[0]);
+}
 
 // ---------------------------------------------------------------- style
 
@@ -187,6 +195,7 @@ export abstract class PwaElement extends Host {
   }
 
   // Short names for things every part needs.
+  protected get look() { return this.hasAttribute('data-dark') ? 'dark' : 'light'; }
   protected get language() { return this.closest('[lang]')?.getAttribute('lang') || navigator.language || 'en'; }
   protected t(key: TextKey, values?: Record<string, string | number>) { return esc(text(this.language, key, values)); }
   /** The same without escaping, for textContent. */

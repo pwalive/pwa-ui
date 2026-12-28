@@ -68,10 +68,12 @@ export class InstallPrompt extends PwaElement {
   hide() { closeDialog(this.root); }
 
   protected html() {
-    const { installed } = installStore.get();
+    const { installed, ready } = installStore.get();
     const inline = this.hasAttribute('inline');
     const preview = this.hasAttribute('way');
-    const wants = !this.hasAttribute('manual') && !this.open && this.method !== 'none' && (inline || this.ripe)
+    // Without the browser's own offer the app may be there already: then it does not ask by itself, but show() works.
+    const sure = preview || this.method !== 'prompt' || ready;
+    const wants = !this.hasAttribute('manual') && !this.open && this.method !== 'none' && sure && (inline || this.ripe)
       && (preview || (!installed && this.method !== 'open-browser' && !memory.snoozed('install')));
     const visible = inline ? wants : takeStage(this, wants ? 1 : 0);
     return (visible ? this.offer(inline) : '') + (this.open ? this.window() : '');

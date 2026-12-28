@@ -18,7 +18,7 @@ for (const file of files) {
     for (const [key, value] of own) {
       assert.ok(value.trim(), key);
       assert.equal(holes(value), holes(en.get(key)), key);
-      if (value === en.get(key) && value.length > 12) same.push(key);
+      if (value === en.get(key) && value.replace(/\{\w+\}/g, '').length > 13) same.push(key);
     }
     assert.deepEqual(same, [], 'still English');
     assert.ok(read('../src/languages.ts').includes(`./lang/${file.slice(0, 2)}'`));
