@@ -173,6 +173,10 @@ Windows keep the focus and give it back, Escape closes them, messages are read o
 
 List it on the [PWA Store at pwa.live](https://www.pwa.live/list-your-app/). It is free, and people who like web apps can find it there. The [Store Badge](docs/parts.md#store-badge) links to it from your site.
 
+## Also from pwa.live
+
+[PWA Skills](https://github.com/pwalive/pwa-skills) teaches Claude Code, Codex, Cursor, Copilot, Gemini and other AI tools to build web apps that install, work offline and update safely.
+
 ## License
 
 [MIT](LICENSE). Made by [pwa.live](https://www.pwa.live). [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
